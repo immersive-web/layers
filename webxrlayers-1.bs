@@ -2132,7 +2132,7 @@ This member has no effect on {{XRLayerLayout/"mono"}} layers.
 
 The <dfn dict-member for="XRMediaLayerInit">spatial</dfn> attribute is a hint that the [=XR Compositor=] should present a monoscopic video
 stereoscopically, by synthesizing a view for each eye from depth that is estimated from the video's frames.
-This member has no effect on layers whose {{XRMediaLayerInit/layout}} is not {{XRLayerLayout/"mono"}}.
+This member only affects layers whose {{XRMediaLayerInit/layout}} is {{XRLayerLayout/"mono"}}.
 
 The user agent MAY ignore {{XRMediaLayerInit/spatial}} for any reason, including lack of platform support, user preference,
 resource constraints, or the nature of the content, and MAY start or stop spatializing a layer at any time.
