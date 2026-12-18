@@ -544,11 +544,8 @@ Authors should update {{XRProjectionLayer/deltaPose}} when that transform change
 
 XRQuadLayer {#xrquadlayertype}
 -----------
-An {{XRQuadLayer}} renders a layer that takes up a flat rectangular space in the virtual environment.
+An {{XRQuadLayer}} represents a flat rectangle with no thickness in the virtual environment.
 Only the front of the layer MUST be visible; the back face MUST NOT be drawn by the [=XR Compositor=].
-
-A XRQuadLayer has no thicknes. It is a two-dimensional object positioned and oriented in 3D space. The position
-of a quad refers to the center of the quad.
 
 <img alt="representation of a quad layer" src="images/quad-layer.jpg" style="width:50%; height: 50%; border-style: ridge;">
 
@@ -565,13 +562,17 @@ of a quad refers to the center of the quad.
 };
 </pre>
 
-The <dfn attribute for="XRQuadLayer">transform</dfn> attributes sets and returns the offset and orientation relative to the
-<dfn attribute for="XRQuadLayer">space</dfn> attribute. The {{XRQuadLayer/transform}} and {{XRQuadLayer/space}} attributes
-establish the spatial relationship of the layer within the user’s physical environment.
+The <dfn attribute for="XRQuadLayer">transform</dfn> attribute sets and returns the position of the quad's center
+and the orientation of the quad relative to the <dfn attribute for="XRQuadLayer">space</dfn> attribute.
 When setting the {{XRQuadLayer/space}}, first run the steps for [=setting the space on a layer=].
 
 The <dfn attribute for="XRQuadLayer">width</dfn> and <dfn attribute for="XRQuadLayer">height</dfn> attributes
-set and return the width and height of the layer in meters.
+set and return the quad's half-width and half-height in meters, respectively.
+From its center, the quad extends {{XRQuadLayer/width}} meters in each direction along its local X axis
+and {{XRQuadLayer/height}} meters in each direction along its local Y axis.
+
+NOTE: A quad with a {{XRQuadLayer/width}} of <code>1</code> and a {{XRQuadLayer/height}} of <code>0.5</code>
+is 2 meters wide and 1 meter tall.
 
 <div class="algorithm" data-algorithm="initQuadLayerAlgo">
 When <dfn lt="initialize a quad layer">initializing an {{XRQuadLayer}} |layer| with an {{XRQuadLayerInit}} |init|</dfn>, the user agent MUST run the following steps:
@@ -1313,6 +1314,10 @@ dictionary XRQuadLayerInit : XRLayerInit {
   float height = 1.0;
 };
 </pre>
+
+The <dfn dict-member for="XRQuadLayerInit">width</dfn> and <dfn dict-member for="XRQuadLayerInit">height</dfn> members
+specify the quad's initial half-width and half-height in meters.
+With the default values, the quad is 2 meters wide and 2 meters tall.
 
 XRCylinderLayerInit {#xrcylinderlayerinit}
 -------------------
@@ -2151,6 +2156,10 @@ dictionary XRMediaQuadLayerInit : XRMediaLayerInit {
 };
 </pre>
 
+The <dfn dict-member for="XRMediaQuadLayerInit">width</dfn> and <dfn dict-member for="XRMediaQuadLayerInit">height</dfn> members
+specify the quad's initial half-width and half-height in meters.
+If both are omitted, the quad is 2 meters wide and preserves the video's [=calculate the aspect ratio|aspect ratio=] for one eye.
+
 XRMediaCylinderLayerInit {#xrmediacylinderlayerinittype}
 ------------------------
 The {{XRMediaCylinderLayerInit}} dictionary represents a set of configurable values that describe how an {{XRCylinderLayer}} containing a video
@@ -2458,7 +2467,8 @@ If an application wants to have layers that are sorted by depth, it MUST request
 If an {{XRSession}} is created with the "[=depth-sorted-layers=]" [=feature descriptor=], {{XRProjectionLayer}}, {{XRQuadLayer}} and {{XRCylinderLayer}} layers MUST be displayed based on their depth as opposed to the location in the {{XRRenderStateInit/layers}} array.
 Other layers types MUST continue to be sorted as before.
 
-{{XRQuadLayer}} and {{XRCylinderLayer}} layers MUST be sorted by their dimensions (for instance {{XRQuadLayerInit/width}} or {{XRCylinderLayerInit/centralAngle}}), transform and space.
+{{XRQuadLayer}} and {{XRCylinderLayer}} layers MUST be sorted by their dimensions, transform and space.
+For an {{XRQuadLayer}}, the full width is twice {{XRQuadLayer/width}} and the full height is twice {{XRQuadLayer/height}}.
 
 {{XRProjectionLayer}} layers MUST be sorted according to the values in their {{XRWebGLSubImage/depthStencilTexture}}. This also implies that if "[=depth-sorted-layers=]" is enabled, the [=XR Compositor=] MUST make use of depth values and {{XRProjectionLayer/ignoreDepthValues}} and {{XRWebGLBinding/usesDepthValues}} MUST be set to `true`.
 
