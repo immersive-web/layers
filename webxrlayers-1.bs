@@ -1986,8 +1986,8 @@ When this method is invoked on an {{XRWebGLBinding}} |binding|, it MUST run the 
   1. Initialize |subimage|'s {{XRWebGLSubImage/depthStencilTextureWidth}}, {{XRWebGLSubImage/depthStencilTextureHeight}}, and {{XRWebGLSubImage/motionVectorTexture}} with <code>null</code>.
   1. Set |subimage|'s {{XRWebGLSubImage/colorTextureWidth}} to the pixel width of |subimage|'s {{XRWebGLSubImage/colorTexture}}.
   1. Set |subimage|'s {{XRWebGLSubImage/colorTextureHeight}} to the pixel height of |subimage|'s {{XRWebGLSubImage/colorTexture}}.
-  1. If |subimage|'s {{XRWebGLSubImage/depthStencilTexture}} is not <code>null</code>, set |subimage|'s {{XRWebGLSubImage/depthStencilTextureWidth}} to the pixel width of the first texture in the {{XRWebGLSubImage/depthStencilTexture}} array.
-  1. If |subimage|'s {{XRWebGLSubImage/depthStencilTexture}} is not <code>null</code>, set |subimage|'s {{XRWebGLSubImage/depthStencilTextureHeight}} to the pixel height of the first texture in the {{XRWebGLSubImage/depthStencilTexture}} array.
+  1. If |subimage|'s {{XRWebGLSubImage/depthStencilTexture}} is not <code>null</code>, set |subimage|'s {{XRWebGLSubImage/depthStencilTextureWidth}} to the pixel width of |subimage|'s {{XRWebGLSubImage/depthStencilTexture}}.
+  1. If |subimage|'s {{XRWebGLSubImage/depthStencilTexture}} is not <code>null</code>, set |subimage|'s {{XRWebGLSubImage/depthStencilTextureHeight}} to the pixel height of |subimage|'s {{XRWebGLSubImage/depthStencilTexture}}.
   1. Let |viewsPerTexture| be <code>1</code>.
   1. If |layer|'s {{XRCompositionLayer/layout}} attribute is {{XRLayerLayout/"stereo-left-right"}} or {{XRLayerLayout/"stereo-top-bottom"}}, set |viewsPerTexture| to <code>2</code>.
   1. Run [=initialize the viewport=] on |subimage|'s {{XRSubImage/viewport}} with |subimage|'s {{XRWebGLSubImage/colorTexture}}, |layer|'s {{XRCompositionLayer/layout}}, |eyeIndex| and |viewsPerTexture|.
@@ -2043,7 +2043,7 @@ When this method is invoked on an {{XRWebGLBinding}} |binding|, it MUST run the 
       <dt> If the |layer|'s [=depthStencilTextures=] is an empty array
         <dd> Initialize |subimage|'s {{XRWebGLSubImage/depthStencilTexture}} with <code>null</code>.
       <dt> Else if |view| is a [=secondary view=] from |session|'s [=list of views=]
-        <dd> Initialize |subimage|'s {{XRWebGLSubImage/colorTexture}} with the element at offset |index| of the |layer|'s [=XRProjectionLayer/depthStencilTextures for secondary views=].
+        <dd> Initialize |subimage|'s {{XRWebGLSubImage/depthStencilTexture}} with the element at offset |index| of the |layer|'s [=XRProjectionLayer/depthStencilTextures for secondary views=].
       <dt> Else if the |layer|'s {{XRCompositionLayer/layout}} is {{XRLayerLayout/"default"}} and the |layer| was created with a textureType of {{"texture"}}
         <dd> Initialize |subimage|'s {{XRWebGLSubImage/depthStencilTexture}} with the element at offset |index| of the |layer|'s [=depthStencilTextures=] array.
       <dt> Otherwise
@@ -2061,8 +2061,8 @@ When this method is invoked on an {{XRWebGLBinding}} |binding|, it MUST run the 
   1. Set |subimage|'s {{XRWebGLSubImage/colorTextureWidth}} to the pixel width of |subimage|'s {{XRWebGLSubImage/colorTexture}}.
   1. Set |subimage|'s {{XRWebGLSubImage/colorTextureHeight}} to the pixel height of |subimage|'s {{XRWebGLSubImage/colorTexture}}.
   1. Initialize |subimage|'s {{XRWebGLSubImage/depthStencilTextureWidth}} and {{XRWebGLSubImage/depthStencilTextureHeight}} with <code>null</code>.
-  1. If |subimage|'s {{XRWebGLSubImage/depthStencilTexture}} is not <code>null</code>, set |subimage|'s {{XRWebGLSubImage/depthStencilTextureWidth}} to the pixel width of the first texture in the {{XRWebGLSubImage/depthStencilTexture}} array.
-  1. If |subimage|'s {{XRWebGLSubImage/depthStencilTexture}} is not <code>null</code>, set |subimage|'s {{XRWebGLSubImage/depthStencilTextureHeight}} to the pixel height of the first texture in the {{XRWebGLSubImage/depthStencilTexture}} array.
+  1. If |subimage|'s {{XRWebGLSubImage/depthStencilTexture}} is not <code>null</code>, set |subimage|'s {{XRWebGLSubImage/depthStencilTextureWidth}} to the pixel width of |subimage|'s {{XRWebGLSubImage/depthStencilTexture}}.
+  1. If |subimage|'s {{XRWebGLSubImage/depthStencilTexture}} is not <code>null</code>, set |subimage|'s {{XRWebGLSubImage/depthStencilTextureHeight}} to the pixel height of |subimage|'s {{XRWebGLSubImage/depthStencilTexture}}.
   1. Run [=initialize the viewport=] on |subimage|'s {{XRSubImage/viewport}} with |subimage|'s {{XRWebGLSubImage/colorTexture}}, |layer|'s {{XRCompositionLayer/layout}}, |index| and the number of the |session|'s [=list of views=].
   1. Set {{XRCompositionLayer/needsRedraw}} to <code>false</code>.
   1. return |subimage|
