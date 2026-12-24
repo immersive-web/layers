@@ -1794,7 +1794,7 @@ When this method is invoked, the user agent MUST run the following steps:
 </div>
 
 <div class="algorithm" data-algorithm="createEquirectLayerAlgo">
-The <dfn method for="XRWebGLBinding">createEquirectLayer(XREquirectLayerLayerInit |init|)</dfn> method creates a new {{XREquirectLayer}} |layer|.
+The <dfn method for="XRWebGLBinding">createEquirectLayer(XREquirectLayerInit |init|)</dfn> method creates a new {{XREquirectLayer}} |layer|.
 
 When this method is invoked, the user agent MUST run the following steps:
 
