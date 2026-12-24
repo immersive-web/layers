@@ -1752,7 +1752,7 @@ When this method is invoked, the user agent MUST run the following steps:
   1. Let |context| be [=this=] [=XRWebGLBinding/context=].
   1. If |session|'s {{XRSession/ended}} value is <code>true</code>, throw {{InvalidStateError}} and abort these steps.
   1. If |context| is lost, throw {{InvalidStateError}} and abort these steps.
-  1. If |layout| is {{XRLayerLayout/"default"}}, throw {{TypeError}} and abort these steps.
+  1. If |init|'s {{XRLayerInit/layout}} is {{XRLayerLayout/"default"}}, throw {{TypeError}} and abort these steps.
   1. Let |layer| be a [=new=] {{XRQuadLayer}} in the [=relevant realm=] of [=this=].
   1. Run [=initialize a composition layer=] on |layer| with |session| and |context|.
   1. Run [=initialize a quad layer=] with |layer| and |init|.
@@ -1777,7 +1777,7 @@ When this method is invoked, the user agent MUST run the following steps:
   1. Let |context| be [=this=] [=XRWebGLBinding/context=].
   1. If |session|'s {{XRSession/ended}} value is <code>true</code>, throw {{InvalidStateError}} and abort these steps.
   1. If |context| is lost, throw {{InvalidStateError}} and abort these steps.
-  1. If |layout| is {{XRLayerLayout/"default"}}, throw {{TypeError}} and abort these steps.
+  1. If |init|'s {{XRLayerInit/layout}} is {{XRLayerLayout/"default"}}, throw {{TypeError}} and abort these steps.
   1. Run [=validate cylinder layer parameters=] with |init|'s {{XRCylinderLayerInit/radius}}, {{XRCylinderLayerInit/centralAngle}}, and {{XRCylinderLayerInit/aspectRatio}}.
   1. Let |layer| be a [=new=] {{XRCylinderLayer}} in the [=relevant realm=] of [=this=].
   1. Run [=initialize a composition layer=] on |layer| with |session| and |context|.
@@ -1803,7 +1803,7 @@ When this method is invoked, the user agent MUST run the following steps:
   1. Let |context| be [=this=] [=XRWebGLBinding/context=].
   1. If |session|'s {{XRSession/ended}} value is <code>true</code>, throw {{InvalidStateError}} and abort these steps.
   1. If |context| is lost, throw {{InvalidStateError}} and abort these steps.
-  1. If |layout| is {{XRLayerLayout/"default"}}, throw {{TypeError}} and abort these steps.
+  1. If |init|'s {{XRLayerInit/layout}} is {{XRLayerLayout/"default"}}, throw {{TypeError}} and abort these steps.
   1. If |init|'s {{XRLayerInit/space}} is not an instance of type {{XRReferenceSpace}}, throw {{TypeError}} and abort these steps.
   1. If |init|'s {{XRLayerInit/space}} has a [=XRReferenceSpace/type=] of {{XRReferenceSpaceType/"viewer"}}, throw {{TypeError}} and abort these steps.
   1. Let |layer| be a [=new=] {{XREquirectLayer}} in the [=relevant realm=] of [=this=].
