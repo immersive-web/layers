@@ -1300,6 +1300,10 @@ the rectangular dimensions of the {{XRCompositionLayer}}.
 
 The <dfn dict-member for="XRLayerInit">layout</dfn> attribute defines the layout of the layer.
 
+The <dfn dict-member for="XRLayerInit">isStatic</dfn> member initializes the layer's [=XRCompositionLayer/isStatic=] flag.
+When the flag is <code>false</code> (the default), the author SHOULD draw to the layer every [=XR animation frame=].
+When the flag is <code>true</code>, the author MUST draw to the layer only when {{XRCompositionLayer/needsRedraw}} is <code>true</code>.
+
 The <dfn dict-member for="XRLayerInit">clearOnAccess</dfn> attribute defines if the texture associated with this layer should be cleared in the initial frame or on every frame.
 
 XRQuadLayerInit {#xrquadlayerinit}
