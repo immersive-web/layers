@@ -1470,8 +1470,8 @@ To <dfn>determine the maximum scalefactor</dfn> using an {{XRSession}} |session|
 <div class="algorithm" data-algorithm="allocate color textures for projection layers">
 
 To <dfn>allocate color textures for projection layers</dfn> using an {{XRProjectionLayer}} |layer|, an {{XRTextureType}} |textureType|, a {{GLenum}} |textureFormat| and a float |scaleFactor|, the user agent MUST run the following steps:
-  1. Let |context| be |layer|'s [=XRCompositionLayer/context=].
   1. Let |array| be a [=new=] array in the [=relevant realm=] of |context|.
+  1. Let |context| be |layer|'s [=XRCompositionLayer/context=].
   1. Let |session| be |layer|'s [=XRCompositionLayer/session=].
   1. Let |numViews| be the number of the |session|'s [=list of views=] excluding the [=secondary view|secondary views=].
   1. Let |view| be the first entry in the |session|'s [=list of views=] that is not a [=secondary view|secondary views=].
@@ -1635,8 +1635,8 @@ ISSUE: the scaleFactor needs to be recalculated for the secondary views.
 <div class="algorithm" data-algorithm="allocate color textures">
 
 To <dfn>allocate color textures</dfn> using an {{XRCompositionLayer}} |layer|, an {{XRTextureType}} |textureType| and an {{XRLayerInit}} |init|, the user agent MUST run the following steps:
-  1. let |context| be |layer|'s [=XRCompositionLayer/context=].
   1. let |array| be a [=new=] array in the [=relevant realm=] of |context|.
+  1. let |context| be |layer|'s [=XRCompositionLayer/context=].
   1. If |init|'s {{XRLayerInit/colorFormat}} is not in the [=list of color formats for non-projection layers=], throw a {{NotSupportedError}} and abort these steps.
   1. If |init|'s {{XRLayerInit/mipLevels}} is smaller than <code>1</code>, throw a {{InvalidStateError}} and abort these steps.
   1. If |init|'s {{XRLayerInit/mipLevels}} is larger than <code>1</code> and {{XRLayerInit/viewPixelWidth}} and {{XRLayerInit/viewPixelHeight}} are not powers of <code>2</code>, throw a {{InvalidStateError}} and abort these steps
@@ -1665,8 +1665,8 @@ To <dfn>allocate color textures</dfn> using an {{XRCompositionLayer}} |layer|, a
 <div class="algorithm" data-algorithm="allocate depth textures">
 
 To <dfn>allocate depth textures</dfn> using an {{XRCompositionLayer}} |layer|, an {{XRTextureType}} |textureType| and an {{XRLayerInit}} |init|, the user agent MUST run the following steps:
-  1. let |context| be |layer|'s [=XRCompositionLayer/context=].
   1. let |array| be a [=new=] array in the [=relevant realm=] of |context|.
+  1. let |context| be |layer|'s [=XRCompositionLayer/context=].
   1. If |init|'s {{XRLayerInit/depthFormat}} is not set, return |array| and abort these steps.
   1. If |init|'s {{XRLayerInit/depthFormat}} is not in the [=list of depth formats for non-projection layers=], throw a {{NotSupportedError}} and abort these steps.
   1. If |init|'s {{XRLayerInit/mipLevels}} is smaller than <code>1</code>, throw a {{InvalidStateError}} and abort these steps.
