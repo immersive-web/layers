@@ -1609,11 +1609,11 @@ To <dfn>allocate the color textures for the secondary views</dfn> using an {{XRP
 
 To <dfn>allocate the depth textures for the secondary views</dfn> using an {{XRProjectionLayer}} |layer|, an {{XRTextureType}} |textureType|, a {{GLenum}} |textureFormat| and a float |scaleFactor|, the user agent MUST run the following steps:
   1. Let |context| be |layer|'s [=XRCompositionLayer/context=].
+  1. Let |array| be a [=new=] array in the [=relevant realm=] of |context|.
   1. Let |session| be |layer|'s [=XRCompositionLayer/session=].
   1. If |textureFormat| is <code>0</code>, return |array| and abort these steps.
   1. If |context| is a {{WebGLRenderingContext}} and the {{WEBGL_depth_texture}} [=extension=] is not enabled in |context|, return |array| and abort these steps.
   1. If |textureFormat| is not in the [=list of depth formats for projection layers=], throw a {{NotSupportedError}} and abort these steps.
-  1. Let |array| be a [=new=] array in the [=relevant realm=] of |context|.
   1. For each |view| in the |session|'s [=list of views=]:
     1. If |view| is not a [=secondary view=], continue.
     1. Let |width| be the width of |view|'s [=recommended WebGL depth texture resolution=] multiplied by |scaleFactor|.
