@@ -1521,7 +1521,7 @@ To <dfn>allocate depth textures for projection layers</dfn> using an {{XRProject
   1. If |layer|'s {{XRCompositionLayer/layout}} is {{XRLayerLayout/"mono"}} or {{XRLayerLayout/"default"}}:
         <dl class="switch">
         <dt> If |textureType| is {{"texture-array"}}:
-          <dd> Initialize |array| with 1 [=new=] instance of an [=opaque texture=] in the [=relevant realm=] of |context| created as a {{TEXTURE_2D_ARRAY}} texture with |numViews| layers using |context|, |textureFormat|, |stencil|, |width| and |height|.
+          <dd> Initialize |array| with 1 [=new=] instance of an [=opaque texture=] in the [=relevant realm=] of |context| created as a {{TEXTURE_2D_ARRAY}} texture with |numViews| layers using |context|, |textureFormat|, |width| and |height|.
           <dd> If the [=opaque texture=] was unable to be created for any reason, throw an {{OperationError}} and abort these steps.
           <dd> Return |array| and abort these steps.
         <dt> Otherwise
@@ -1531,15 +1531,15 @@ To <dfn>allocate depth textures for projection layers</dfn> using an {{XRProject
             1. If |session| was created with the "[=space-warp=]" [=feature descriptor=], set |recommendedDepthResolution| to |view|'s [=recommended motion vector texture resolution=].
             1. Let |width| be the width of |recommendedDepthResolution| multiplied by |scaleFactor|.
             1. Let |height| be the height of |recommendedDepthResolution| multiplied by |scaleFactor|.
-            1. let |texture| be a [=new=] instance of an [=opaque texture=] in the [=relevant realm=] of |context| created as a {{TEXTURE_2D}} texture with |context|, |textureFormat|, |stencil|, |width| and |height|.
+            1. let |texture| be a [=new=] instance of an [=opaque texture=] in the [=relevant realm=] of |context| created as a {{TEXTURE_2D}} texture with |context|, |textureFormat|, |width| and |height|.
             1. If the |texture| was unable to be created for any reason, throw an {{OperationError}} and abort these steps.
             1. Append |texture| to |array|.
           <dd> Return |array| and abort these steps.
         </dl>
   1. If |session| was created with the "[=space-warp=]" [=feature descriptor=] and the session’s [=view|views=] in the [=list of views=] don't all have the same [=recommended motion vector texture resolution=] excluding the [=secondary view|secondary views=], throw a {{NotSupportedError}} and abort these steps.
   1. If |session| was not created with the "[=space-warp=]" [=feature descriptor=] and the session’s [=view|views=] in the [=list of views=] don't all have the same [=recommended WebGL depth texture resolution=] excluding the [=secondary view|secondary views=], throw a {{NotSupportedError}} and abort these steps.
-  1. If |layer|'s {{XRCompositionLayer/layout}} is {{XRLayerLayout/stereo-left-right}}, initialize |array| with 1 [=new=] instance of an [=opaque texture=] in the [=relevant realm=] of |context| created as a |textureType| texture using |context|, |textureFormat|, |stencil|, |numViews| multiplied by |width| and |height|.
-  1. If |layer|'s {{XRCompositionLayer/layout}} is {{XRLayerLayout/stereo-top-bottom}}, initialize |array| with 1 [=new=] instance of an [=opaque texture=] in the [=relevant realm=] of |context| created as a |textureType| texture using |context|, |textureFormat|, |stencil|, |width| and |numViews| multiplied by |height|.
+  1. If |layer|'s {{XRCompositionLayer/layout}} is {{XRLayerLayout/stereo-left-right}}, initialize |array| with 1 [=new=] instance of an [=opaque texture=] in the [=relevant realm=] of |context| created as a |textureType| texture using |context|, |textureFormat|, |numViews| multiplied by |width| and |height|.
+  1. If |layer|'s {{XRCompositionLayer/layout}} is {{XRLayerLayout/stereo-top-bottom}}, initialize |array| with 1 [=new=] instance of an [=opaque texture=] in the [=relevant realm=] of |context| created as a |textureType| texture using |context|, |textureFormat|, |width| and |numViews| multiplied by |height|.
   1. If the [=opaque texture=] was unable to be created for any reason, throw an {{OperationError}} and abort these steps.
   1. return |array|.
 
@@ -1621,9 +1621,9 @@ To <dfn>allocate the depth textures for the secondary views</dfn> using an {{XRP
     1. Initialize |texture| as follows:
          <dl class="switch">
           <dt> If |textureType| is {{"texture-array"}}:
-            <dd> Let |texture| be a [=new=] instance of an [=opaque texture=] in the [=relevant realm=] of |context| created as a {{TEXTURE_2D_ARRAY}} texture with |context|, |textureFormat|, |stencil|, |width| and |height|.
+            <dd> Let |texture| be a [=new=] instance of an [=opaque texture=] in the [=relevant realm=] of |context| created as a {{TEXTURE_2D_ARRAY}} texture with |context|, |textureFormat|, |width| and |height|.
           <dt> Otherwise
-            <dd> Let |texture| be a [=new=] instance of an [=opaque texture=] in the [=relevant realm=] of |context| created as a {{TEXTURE_2D}} texture with |context|, |textureFormat|, |stencil|, |width| and |height|.
+            <dd> Let |texture| be a [=new=] instance of an [=opaque texture=] in the [=relevant realm=] of |context| created as a {{TEXTURE_2D}} texture with |context|, |textureFormat|, |width| and |height|.
          </dl>
     1. Append |texture| to |array|.
   1. Return |array| and abort these steps.
