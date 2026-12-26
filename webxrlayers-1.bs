@@ -706,8 +706,8 @@ When assigning an {{XRSpace}} to the {{XREquirectLayer/space}} attribute, first 
 <div class="algorithm" data-algorithm="setting the space on an equirect layer">
 
 When <var ignore>setting the space on an equirect layer</var> with {{XRSpace}} |space| and {{XREquirectLayer}} |layer|, the user agent MUST run the following steps to validate if the |space| is valid:
-  1. If |init|'s {{XRLayerInit/space}} is not an instance of type {{XRReferenceSpace}}, throw {{TypeError}} and abort these steps.
-  1. If |init|'s {{XRLayerInit/space}} has a [=XRReferenceSpace/type=] of {{XRReferenceSpaceType/"viewer"}}, throw {{TypeError}} and abort these steps.
+  1. If |space| is not an instance of type {{XRReferenceSpace}}, throw {{TypeError}} and abort these steps.
+  1. If |space| has a [=XRReferenceSpace/type=] of {{XRReferenceSpaceType/"viewer"}}, throw {{TypeError}} and abort these steps.
   1. Run [=setting the space on a layer=] with |space| and |layer|.
 
 </div>
@@ -768,8 +768,8 @@ When assigning an {{XRSpace}} to the {{XRCubeLayer/space}} attribute, first run 
 <div class="algorithm" data-algorithm="setting the space on a cube layer">
 
 When <var ignore>setting the space on an cube layer</var> with {{XRSpace}} |space| and {{XRCubeLayer}} |layer|, the user agent MUST run the following steps to validate if the |space| is valid:
-  1. If |init|'s {{XRLayerInit/space}} is not an instance of type {{XRReferenceSpace}}, throw {{TypeError}} and abort these steps.
-  1. If |init|'s {{XRLayerInit/space}} has a [=XRReferenceSpace/type=] of {{XRReferenceSpaceType/"viewer"}}, throw {{TypeError}} and abort these steps.
+  1. If |space| is not an instance of type {{XRReferenceSpace}}, throw {{TypeError}} and abort these steps.
+  1. If |space| has a [=XRReferenceSpace/type=] of {{XRReferenceSpaceType/"viewer"}}, throw {{TypeError}} and abort these steps.
   1. Run [=setting the space on a layer=] with |space| and |layer|.
 
 </div>
