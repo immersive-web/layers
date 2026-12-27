@@ -275,7 +275,7 @@ The following code requests layers as an optional feature.
 <pre highlight="js">
 navigator.xr.requestSession('immersive-vr', {
     optionalFeatures: ['layers']
-  }
+  });
 </pre>
 </div>
 
