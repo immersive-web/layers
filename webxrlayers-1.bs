@@ -575,18 +575,18 @@ NOTE: A quad with a {{XRQuadLayer/width}} of <code>1</code> and a {{XRQuadLayer/
 is 2 meters wide and 1 meter tall.
 
 <div class="algorithm" data-algorithm="initQuadLayerAlgo">
-When <dfn lt="initialize a quad layer">initializing an {{XRQuadLayer}} |layer| with an {{XRQuadLayerInit}} |init|</dfn>, the user agent MUST run the following steps:
-  1. Initialize |layer|'s {{XRQuadLayer/width}} to |init|'s {{XRQuadLayerInit/width}}.
-  1. Initialize |layer|'s {{XRQuadLayer/height}} to |init|'s {{XRQuadLayerInit/height}}.
-  1. Let |layer|'s {{XRQuadLayer/space}} be the |init|'s {{XRLayerInit/space}}.
+When <dfn lt="initialize a quad layer">initializing an {{XRQuadLayer}} |layer|</dfn> with an {{XRSpace}} |space|, an {{XRRigidTransform}} or <code>null</code> |transform|, dimensions |width| and |height|, and a boolean |isStatic|, the user agent MUST run the following steps:
+  1. Initialize |layer|'s {{XRQuadLayer/width}} to |width|.
+  1. Initialize |layer|'s {{XRQuadLayer/height}} to |height|.
+  1. Let |layer|'s {{XRQuadLayer/space}} be |space|.
   1. Initialize |layer|'s {{XRQuadLayer/transform}} as follows:
     <dl class="switch">
-      <dt class="switch">If |init|'s {{XRQuadLayerInit/transform}} is set
-      <dd> Let |layer|'s {{XRQuadLayer/transform}} be a [=new=] {{XRRigidTransform}} in the [=relevant realm=] of |layer| initialized with {{XRRigidTransform/position}} and {{XRRigidTransform/orientation}} of |init|'s {{XRQuadLayerInit/transform}}.
+      <dt class="switch">If |transform| is not null
+      <dd> Let |layer|'s {{XRQuadLayer/transform}} be a [=new=] {{XRRigidTransform}} in the [=relevant realm=] of |layer| initialized with |transform|'s {{XRRigidTransform/position}} and {{XRRigidTransform/orientation}}.
       <dt> Otherwise
       <dd> Let |layer|'s {{XRQuadLayer/transform}} be a [=new=] {{XRRigidTransform}} in the [=relevant realm=] of |layer| initialized with a {{DOMPointInit}} position of <code>{ x: 0.0, y: 0.0, z: 0.0, w: 1.0 }</code>.
     </dl>
-  1. Initialize |layer|'s [=XRCompositionLayer/isStatic=] to |init|'s {{XRLayerInit/isStatic}}
+  1. Initialize |layer|'s [=XRCompositionLayer/isStatic=] to |isStatic|.
 
 </div>
 
@@ -1755,7 +1755,8 @@ When this method is invoked, the user agent MUST run the following steps:
   1. If |init|'s {{XRLayerInit/layout}} is {{XRLayerLayout/"default"}}, throw {{TypeError}} and abort these steps.
   1. Let |layer| be a [=new=] {{XRQuadLayer}} in the [=relevant realm=] of [=this=].
   1. Run [=initialize a composition layer=] on |layer| with |session| and |context|.
-  1. Run [=initialize a quad layer=] with |layer| and |init|.
+  1. Let |transform| be |init|'s {{XRQuadLayerInit/transform}} if present, and <code>null</code> otherwise.
+  1. Run [=initialize a quad layer=] with |layer|, |init|'s {{XRLayerInit/space}}, |transform|, |init|'s {{XRQuadLayerInit/width}}, |init|'s {{XRQuadLayerInit/height}}, and |init|'s {{XRLayerInit/isStatic}}.
   1. let |layout| be the result of [=determine the layout attribute|determining the layout attribute=] with |init|'s {{XRLayerInit/textureType}}, |context| and |init|'s {{XRLayerInit/layout}}.
   1. Initialize |layer|'s {{XRCompositionLayer/layout}} to |layout|.
   1. Initialize |layer|'s {{XRCompositionLayer/needsRedraw}} to <code>true</code>.
@@ -2323,7 +2324,8 @@ When this method is invoked, the user agent MUST run the following steps:
   1. If |init|'s {{XRMediaQuadLayerInit/width}} and {{XRMediaQuadLayerInit/height}} are <code>undefined</code>, set {{XRMediaQuadLayerInit/width}} to <code>1</code>.
   1. If |init|'s {{XRMediaQuadLayerInit/height}} is <code>undefined</code>, set {{XRMediaQuadLayerInit/height}} to {{XRMediaQuadLayerInit/width}} divided by |aspectRatio|.
   1. If |init|'s {{XRMediaQuadLayerInit/width}} is <code>undefined</code>, set {{XRMediaQuadLayerInit/width}} to {{XRMediaQuadLayerInit/height}} multiplied by |aspectRatio|.
-  1. Run [=initialize a quad layer=] with |layer| and |init|.
+  1. Let |transform| be |init|'s {{XRMediaQuadLayerInit/transform}} if present, and <code>null</code> otherwise.
+  1. Run [=initialize a quad layer=] with |layer|, |init|'s {{XRMediaLayerInit/space}}, |transform|, |init|'s {{XRMediaQuadLayerInit/width}}, |init|'s {{XRMediaQuadLayerInit/height}}, and <code>false</code>.
   1. If the [=XR Compositor=] knows that it will be unable to create the resources for the |layer| for any reason, throw an {{OperationError}} and abort these steps.
   1. return |layer|.
 
