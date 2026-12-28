@@ -1399,9 +1399,9 @@ Each {{XRWebGLBinding}} has an associated <dfn dfn-for="XRWebGLBinding">session<
 
 Each {{XRWebGLBinding}} has an internal [=WeakSet=] <dfn dfn-for="XRWebGLBinding">foveatedTextures</dfn> that holds weak references to the textures that were bound to the specified target when calling {{XRWebGLBinding/foveateBoundTexture}}.
 
-NOTE: It is possible to create more than one {{XRWebGLBinding}}. Any layer created with an instance of {{XRWebGLBinding}} can
-be used with another instance of {{XRWebGLBinding}} as long as both were created with the same [=XRWebGLBinding/session=] and the same
-[=XRWebGLBinding/context=]. The lifetime of layers or instances of {{XRWebGLSubImage}} is not tied to the lifetime of the {{XRWebGLBinding}} that created them.
+NOTE: Multiple {{XRWebGLBinding}} objects can share the same [=XRWebGLBinding/session=] and [=XRWebGLBinding/context=].
+Only the binding that created a layer can provide its subimages through {{XRWebGLBinding/getSubImage()}} or {{XRWebGLBinding/getViewSubImage()}}.
+The layer and its {{XRWebGLSubImage}} objects can outlive that binding.
 
 Each {{XRCompositionLayer}} created through {{XRWebGLBinding}} has an internal <dfn>colorTextures</dfn> array which is an |array| of {{WebGLTexture|WebGLTextures}} for color textures,
 an internal <dfn>depthStencilTextures</dfn> which is an |array| of [=opaque texture|opaque textures=] for depth/stencil textures and
@@ -1899,12 +1899,11 @@ ISSUE: determine the initial state of {{XRCubeLayer/orientation}}.
 
 <div class="algorithm" data-algorithm="validate the state of the XRWebGLSubImage creation function">
 
-To <dfn>validate the state of the XRWebGLSubImage creation function</dfn> of an {{XRWebGLBinding}} |binding| with parameters of {{XRCompositionLayer}} |layer| and {{XRFrame}} |frame|, the user agent MUST run the following steps:
+To <dfn>validate the state of the XRWebGLSubImage creation function</dfn> given an {{XRWebGLBinding}} |binding|, an {{XRCompositionLayer}} |layer|, and an {{XRFrame}} |frame|, the user agent MUST run the following steps:
+  1. If |layer| was not created by |binding|, return <code>false</code> and abort these steps.
   1. If |frame|'s {{XRFrame/session}} is not equal to |layer|'s [=XRCompositionLayer/session=], return <code>false</code> and abort these steps.
   1. If |frame|'s [=XRFrame/active=] boolean is <code>false</code>, return <code>false</code> and abort these steps.
   1. If |frame|'s [=XRFrame/animationFrame=] boolean is <code>false</code>, return <code>false</code> and abort these steps.
-  1. If |binding|'s [=XRWebGLBinding/session=] is not equal to |layer|'s [=XRCompositionLayer/session=], return <code>false</code> and abort these steps.
-  1. If |binding|'s [=XRWebGLBinding/context=] is not equal to |layer|'s [=XRCompositionLayer/context=], return <code>false</code> and abort these steps.
   1. If the |layer|'s [=colorTextures=] array is empty or missing, return <code>false</code> and abort these steps.
   1. If the |layer|'s [=XRCompositionLayer/isStatic=] is <code>true</code> and |layer|'s {{XRCompositionLayer/needsRedraw}} is <code>false</code>, return <code>false</code> and abort these steps.
   1. return <code>true</code>.
@@ -1959,7 +1958,7 @@ When this method is invoked on an {{XRWebGLBinding}} |binding|, it MUST run the 
   1. If |layer|'s {{XRCompositionLayer/layout}} attribute is {{XRLayerLayout/"stereo"}}, set |textureIndex| to |eyeIndex|.
   1. Let |arrayIndex| be |textureIndex|.
   1. If |layer| is of type {{XRCubeLayer}}, multiply |arrayIndex| by <code>6</code>.
-  1. If [=validate the state of the XRWebGLSubImage creation function=] with |layer| and |frame| is <code>false</code>, throw an {{InvalidStateError}} and abort these steps.
+  1. If [=validate the state of the XRWebGLSubImage creation function|validating=] |binding|, |layer|, and |frame| returns <code>false</code>, throw an {{InvalidStateError}} and abort these steps.
   1. Initialize |subimage|'s {{XRWebGLSubImage/imageIndex}} as follows:
     <dl class="switch">
       <dt class="switch">If the |layer| was created with a textureType of {{"texture-array"}}
@@ -2012,7 +2011,7 @@ When this method is invoked on an {{XRWebGLBinding}} |binding|, it MUST run the 
   1. Let |frame| be |view|'s {{frame}}.
   1. Let |session| be [=this=] [=XRWebGLBinding/session=].
   1. If |layer|'s [=XRCompositionLayer/destroyed=] is <code>true</code>, throw an {{InvalidStateError}} and abort these steps.
-  1. If [=validate the state of the XRWebGLSubImage creation function=] with |layer| and |frame| is <code>false</code>, throw an {{InvalidStateError}} and abort these steps.
+  1. If [=validate the state of the XRWebGLSubImage creation function|validating=] |binding|, |layer|, and |frame| returns <code>false</code>, throw an {{InvalidStateError}} and abort these steps.
   1. If |layer| is not in the |session|'s {{XRRenderState/layers}} array, throw a {{TypeError}} and abort these steps.
   1. If |view|'s [=view/active=] flag is <code>false</code>, throw an {{InvalidStateError}} and abort these steps.
   1. Initialize |index| as follows:
