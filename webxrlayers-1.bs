@@ -312,7 +312,7 @@ enum XRLayerLayout {
 };
 </pre>
 
- - A layout of <dfn enum-value for="XRLayerLayout">default</dfn> indicates that the layer can accomodate all the views of session’s [=list of views=].
+ - A layout of <dfn enum-value for="XRLayerLayout">default</dfn> indicates that the layer can accommodate all the views in the session’s [=list of views=].
  - A layout of <dfn enum-value for="XRLayerLayout">mono</dfn> indicates that the layer is mono.
  - A layout of <dfn enum-value for="XRLayerLayout">stereo</dfn> indicates that the layer is stereo.
  - A layout of <dfn enum-value for="XRLayerLayout">stereo-left-right</dfn> indicates that the layer is stereo and divided left to right. By default, the [=XR Compositor=] MUST present the left half to the left eye and the right half to the right eye.
@@ -337,9 +337,9 @@ enum XRLayerQuality {
 };
 </pre>
 
- - A layout of <dfn enum-value for="XRLayerQuality">default</dfn> indicates that the layer is displayed with regular settings.
- - A layout of <dfn enum-value for="XRLayerQuality">text-optimized</dfn> indicates that [=XR Compositor=] will try to render the layer so it's most readable.
- - A layout of <dfn enum-value for="XRLayerQuality">graphics-optimized</dfn> indicates that [=XR Compositor=] will try to render the layer with additional sharpness.
+ - A quality setting of <dfn enum-value for="XRLayerQuality">default</dfn> indicates that the layer is displayed with regular settings.
+ - A quality setting of <dfn enum-value for="XRLayerQuality">text-optimized</dfn> indicates that [=XR Compositor=] will try to render the layer so it's most readable.
+ - A quality setting of <dfn enum-value for="XRLayerQuality">graphics-optimized</dfn> indicates that [=XR Compositor=] will try to render the layer with additional sharpness.
 
  NOTE: the {{XRLayerQuality/text-optimized}} and {{XRLayerQuality/graphics-optimized}} flags MAY result in additional processing by the [=XR Compositor=] which may affect performance.
 
@@ -599,7 +599,7 @@ Only the front of the layer MUST be visible; the back face MUST NOT be drawn by 
 
 <img alt="representation of a cylinder layer" src="images/cylinder-layer.png" style="width:50%; height: 50%; border-style: ridge;">
 
-A XRCylinderLayer has no thicknes. It is a two-dimensional object positioned and oriented in 3D space. The position
+A XRCylinderLayer has no thickness. It is a two-dimensional object positioned and oriented in 3D space. The position
 of the cylinder refers to the center of the quad.
 
 <pre class="idl">
@@ -1023,7 +1023,7 @@ The {{XRSubImage}} object represents what viewport of the color GPU texture to u
 };
 </pre>
 
-NOTE: this class is designed to accomodate future extensions
+NOTE: this class is designed to accommodate future extensions
 
 The <dfn attribute for="XRSubImage">viewport</dfn> attribute returns the {{XRViewport}} to use when rendering the sub image's color attachment.
 
@@ -2081,7 +2081,7 @@ When this method is invoked on an {{XRWebGLBinding}} |binding|, it MUST run the 
   1. If |fixed_foveation| is less than <code>0</code>, set it to <code>0</code>.
   1. If |fixed_foveation| is more than <code>1</code>, set it to <code>1</code>.
   1. If no texture is bound to |target| in |binding|'s [=XRWebGLBinding/context=], throw an {{InvalidStateError}} and abort these steps.
-  1. Apply |fixed_foveation| to |target| using |binding|'s [=XRWebGLBinding/context=] using the same algortihm as {{XRProjectionLayer/fixedFoveation}}.
+  1. Apply |fixed_foveation| to |target| using |binding|'s [=XRWebGLBinding/context=] using the same algorithm as {{XRProjectionLayer/fixedFoveation}}.
   1. Add the texture bound to |target| using |binding|'s [=XRWebGLBinding/context=] to [=XRWebGLBinding/foveatedTextures=].
 
 NOTE: the effect of foveation will take effect immediately.
