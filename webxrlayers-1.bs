@@ -599,7 +599,7 @@ Only the front of the layer MUST be visible; the back face MUST NOT be drawn by 
 
 <img alt="representation of a cylinder layer" src="images/cylinder-layer.png" style="width:50%; height: 50%; border-style: ridge;">
 
-A XRCylinderLayer has no thicknes. It is a two-dimensional object positioned and oriented in 3D space. The position
+A XRCylinderLayer has no thickness. It is a two-dimensional object positioned and oriented in 3D space. The position
 of the cylinder refers to the center of the quad.
 
 <pre class="idl">
@@ -2081,7 +2081,7 @@ When this method is invoked on an {{XRWebGLBinding}} |binding|, it MUST run the 
   1. If |fixed_foveation| is less than <code>0</code>, set it to <code>0</code>.
   1. If |fixed_foveation| is more than <code>1</code>, set it to <code>1</code>.
   1. If no texture is bound to |target| in |binding|'s [=XRWebGLBinding/context=], throw an {{InvalidStateError}} and abort these steps.
-  1. Apply |fixed_foveation| to |target| using |binding|'s [=XRWebGLBinding/context=] using the same algortihm as {{XRProjectionLayer/fixedFoveation}}.
+  1. Apply |fixed_foveation| to |target| using |binding|'s [=XRWebGLBinding/context=] using the same algorithm as {{XRProjectionLayer/fixedFoveation}}.
   1. Add the texture bound to |target| using |binding|'s [=XRWebGLBinding/context=] to [=XRWebGLBinding/foveatedTextures=].
 
 NOTE: the effect of foveation will take effect immediately.
