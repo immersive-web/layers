@@ -1145,8 +1145,8 @@ If {{XRProjectionLayerInit/clearOnAccess}} is <code>false</code>, the buffers at
 If the [=opaque texture=] was created with <code>2</code> or more {{XRLayerInit/mipLevels}},
 the author SHOULD populate all the mip levels. The user agent MUST NOT assume that it should create the mip levels.
 
-NOTE: the [=opaque texture|opaque textures=] are allocated when the layer is contructed using the
-[=allocate color textures=] and [=allocate depth textures=] algoritms. The side effect of this pre-allocation is that calling
+NOTE: the [=opaque texture|opaque textures=] are allocated when the layer is constructed using the
+[=allocate color textures=] and [=allocate depth textures=] algorithms. The side effect of this pre-allocation is that calling
 {{XRWebGLBinding/getSubImage()}} and {{XRWebGLBinding/getViewSubImage()}} with the same parameters will always return the same texture objects.
 
 NOTE: Changes to the dimensions or format of the [=opaque texture|opaque textures=] are not allowed. GL commands
