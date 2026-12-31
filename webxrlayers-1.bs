@@ -1913,7 +1913,7 @@ To <dfn>validate the state of the XRWebGLSubImage creation function</dfn> of an 
 
 <div class="algorithm" data-algorithm="initialize the viewport">
 
-To <dfn>initialize the viewport</dfn> of an {{XRViewport}} |viewport| with a [=opaque texture=] |texture|, a {{XRLayerLayout}}
+To <dfn>initialize the viewport</dfn> of an {{XRViewport}} |viewport| with an [=opaque texture=] |texture|, a {{XRLayerLayout}}
 |layout|, an integer |offset| and an integer |num|, the user agent MUST run the following steps:
   1. Set |viewport|'s {{XRViewport/x}} to <code>0</code>.
   1. Set |viewport|'s {{XRViewport/y}} to <code>0</code>.
