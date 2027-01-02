@@ -1428,8 +1428,8 @@ MUST perform the following steps when invoked:
 
 </div>
 
-The <dfn attribute for="XRWebGLBinding">nativeProjectionScaleFactor</dfn> function returns the value that the |session|'s [=recommended WebGL framebuffer resolution=]
-MUST be multiplied by to yield the |session|'s [=native WebGL framebuffer resolution=].
+The <dfn attribute for="XRWebGLBinding">nativeProjectionScaleFactor</dfn> attribute returns the value that the [=XRWebGLBinding/session=]'s [=recommended WebGL framebuffer resolution=]
+MUST be multiplied by to yield that session's [=native WebGL framebuffer resolution=].
 
 ISSUE: special case UA behavior if the size causes the layout to change (ie if the requested width exceeds a limit with {{XRLayerLayout/"stereo-left-right"}})
 
