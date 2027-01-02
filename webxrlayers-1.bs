@@ -527,7 +527,7 @@ The <dfn attribute for="XRProjectionLayer">fixedFoveation</dfn> attribute contro
 should return <code>null</code> on getting, and setting should be a <code>no-op</code>.
 Setting {{XRProjectionLayer/fixedFoveation}} to a value less than <code>0</code> will set it to <code>0</code> and setting it to
 a value higher than <code>1</code> will set it to <code>1</code>. <code>0</code> sets the minimum amount of foveation while
-<code>1</code> set the maximum. It is up to the user agent how the [=XR Compositor=] interprets these values.
+<code>1</code> sets the maximum. It is up to the user agent how the [=XR Compositor=] interprets these values.
 If the {{XRProjectionLayer/fixedFoveation}} level was changed, it will take effect at the next {{XRFrame}}.
 
 The <dfn attribute for="XRProjectionLayer">ignoreDepthValues</dfn> attribute, if <code>true</code>, indicates that the
@@ -767,7 +767,7 @@ When assigning an {{XRSpace}} to the {{XRCubeLayer/space}} attribute, first run 
 
 <div class="algorithm" data-algorithm="setting the space on a cube layer">
 
-When <var ignore>setting the space on an cube layer</var> with {{XRSpace}} |space| and {{XRCubeLayer}} |layer|, the user agent MUST run the following steps to validate if the |space| is valid:
+When <var ignore>setting the space on a cube layer</var> with {{XRSpace}} |space| and {{XRCubeLayer}} |layer|, the user agent MUST run the following steps to validate if the |space| is valid:
   1. If |space| is not an instance of type {{XRReferenceSpace}}, throw {{TypeError}} and abort these steps.
   1. If |space| has a [=XRReferenceSpace/type=] of {{XRReferenceSpaceType/"viewer"}}, throw {{TypeError}} and abort these steps.
   1. Run [=setting the space on a layer=] with |space| and |layer|.
@@ -1215,8 +1215,8 @@ For {{WebGL2RenderingContext}} contexts these additional formats are supported:
  - {{DEPTH_COMPONENT24}}
  - {{DEPTH24_STENCIL8}}
 
-The <dfn dict-member for="XRProjectionLayerInit">scaleFactor</dfn> attribute defines the value that the |session|'s
-[=recommended WebGL framebuffer resolution=] MUST be multiplied by determining the resolution of the layer's attachments.
+The <dfn dict-member for="XRProjectionLayerInit">scaleFactor</dfn> member defines the factor by which the session's
+[=recommended WebGL framebuffer resolution=] MUST be multiplied to determine the resolution of the layer's attachments.
 
 The <dfn dict-member for="XRProjectionLayerInit">clearOnAccess</dfn> attribute defines if the texture associated with this layer should be cleared in the initial frame or on every frame.
 
@@ -1246,7 +1246,7 @@ dictionary XRLayerInit {
 
 The <dfn dict-member for="XRLayerInit">space</dfn> attribute defines the spatial relationship with the user’s physical environment.
 
-The <dfn dict-member for="XRLayerInit">textureType</dfn> attribute defines the type the layer's textures. The [=XR Compositor=] MUST support:
+The <dfn dict-member for="XRLayerInit">textureType</dfn> attribute defines the type of the layer's textures. The [=XR Compositor=] MUST support:
   - {{"texture"}}
 
 For {{WebGL2RenderingContext}} these additional types are supported:
@@ -1292,7 +1292,7 @@ For {{WebGL2RenderingContext}} contexts these additional formats are supported:
  - {{DEPTH24_STENCIL8}}
 
 The <dfn dict-member for="XRLayerInit">mipLevels</dfn> attribute defines the desired number of mip levels in the color and texture data.
-If the user agent can't create the requested number, it can create less. Authors MUST query {{XRCompositionLayer/mipLevels}} to determine
+If the user agent can't create the requested number, it can create fewer. Authors MUST query {{XRCompositionLayer/mipLevels}} to determine
 the actual number of mip levels.
 
 The <dfn dict-member for="XRLayerInit">viewPixelWidth</dfn> and <dfn dict-member for="XRLayerInit">viewPixelHeight</dfn> attributes define
@@ -1441,7 +1441,7 @@ is <code>true</code> it indicates that the content of the depth buffer attachmen
 <div class="algorithm" data-algorithm="determine the layout attribute">
 
 To <dfn>determine the layout attribute</dfn> using an {{XRTextureType}} |textureType|, an {{XRWebGLRenderingContext}} |context| and an {{XRLayerLayout}} |layout|, the user agent MUST run the following steps:
-  1. If |context| is not an {{WebGL2RenderingContext}} and |textureType| is {{"texture-array"}}, throw {{TypeError}} and abort these steps.
+  1. If |context| is not a {{WebGL2RenderingContext}} and |textureType| is {{"texture-array"}}, throw {{TypeError}} and abort these steps.
   1. If |textureType| is {{"texture-array"}} and not all of the session’s [=view|views=] in the [=list of views=] have the same [=recommended WebGL color texture resolution=], throw a {{NotSupportedError}} and abort these steps.
   1. If |layout| is {{XRLayerLayout/"mono"}}, return |layout| and abort these steps.
   1. If |layout| is {{XRLayerLayout/"default"}}, run the following steps:
@@ -1638,8 +1638,8 @@ To <dfn>allocate color textures</dfn> using an {{XRCompositionLayer}} |layer|, a
   1. let |array| be a [=new=] array in the [=relevant realm=] of |context|.
   1. let |context| be |layer|'s [=XRCompositionLayer/context=].
   1. If |init|'s {{XRLayerInit/colorFormat}} is not in the [=list of color formats for non-projection layers=], throw a {{NotSupportedError}} and abort these steps.
-  1. If |init|'s {{XRLayerInit/mipLevels}} is smaller than <code>1</code>, throw a {{InvalidStateError}} and abort these steps.
-  1. If |init|'s {{XRLayerInit/mipLevels}} is larger than <code>1</code> and {{XRLayerInit/viewPixelWidth}} and {{XRLayerInit/viewPixelHeight}} are not powers of <code>2</code>, throw a {{InvalidStateError}} and abort these steps
+  1. If |init|'s {{XRLayerInit/mipLevels}} is smaller than <code>1</code>, throw an {{InvalidStateError}} and abort these steps.
+  1. If |init|'s {{XRLayerInit/mipLevels}} is larger than <code>1</code> and {{XRLayerInit/viewPixelWidth}} and {{XRLayerInit/viewPixelHeight}} are not powers of <code>2</code>, throw an {{InvalidStateError}} and abort these steps.
   1. If |layer|'s {{XRCompositionLayer/layout}} is {{XRLayerLayout/"mono"}}:
         <dl class="switch">
         <dt> If |textureType| is {{"texture-array"}}:
@@ -1669,8 +1669,8 @@ To <dfn>allocate depth textures</dfn> using an {{XRCompositionLayer}} |layer|, a
   1. let |context| be |layer|'s [=XRCompositionLayer/context=].
   1. If |init|'s {{XRLayerInit/depthFormat}} is not set, return |array| and abort these steps.
   1. If |init|'s {{XRLayerInit/depthFormat}} is not in the [=list of depth formats for non-projection layers=], throw a {{NotSupportedError}} and abort these steps.
-  1. If |init|'s {{XRLayerInit/mipLevels}} is smaller than <code>1</code>, throw a {{InvalidStateError}} and abort these steps.
-  1. If |init|'s {{XRLayerInit/mipLevels}} is larger than <code>1</code> and {{XRLayerInit/viewPixelWidth}} and {{XRLayerInit/viewPixelHeight}} are not powers of <code>2</code>, throw a {{InvalidStateError}} and abort these steps.
+  1. If |init|'s {{XRLayerInit/mipLevels}} is smaller than <code>1</code>, throw an {{InvalidStateError}} and abort these steps.
+  1. If |init|'s {{XRLayerInit/mipLevels}} is larger than <code>1</code> and {{XRLayerInit/viewPixelWidth}} and {{XRLayerInit/viewPixelHeight}} are not powers of <code>2</code>, throw an {{InvalidStateError}} and abort these steps.
   1. If |layer|'s {{XRCompositionLayer/layout}} is {{XRLayerLayout/"mono"}}:
         <dl class="switch">
         <dt> If |textureType| is {{"texture-array"}}:
@@ -2614,7 +2614,7 @@ Each {{XRSession}} has an internal [=WeakSet=] <dfn dfn-for="XRSession">bindings
 
 This module adds a step to the "[=shut down the session=]" from the WebXR specification.
 Add the following to the list:
-  1. For each |binding| in <var ignore=''>session|</var>'s [=XRSession/bindings=]:
+  1. For each |binding| in <var ignore=''>session</var>'s [=XRSession/bindings=]:
     1. For each |texture| in |binding|'s [=XRWebGLBinding/foveatedTextures=]:
       1. Remove the foveation from |texture|.
 
