@@ -1474,7 +1474,7 @@ To <dfn>allocate color textures for projection layers</dfn> using an {{XRProject
   1. Let |context| be |layer|'s [=XRCompositionLayer/context=].
   1. Let |session| be |layer|'s [=XRCompositionLayer/session=].
   1. Let |numViews| be the number of the |session|'s [=list of views=] excluding the [=secondary view|secondary views=].
-  1. Let |view| be the first entry in the |session|'s [=list of views=] that is not a [=secondary view|secondary views=].
+  1. Let |view| be the first entry in the |session|'s [=list of views=] that is not a [=secondary view=].
   1. Let |width| be the width of |view|'s [=recommended WebGL color texture resolution=] multiplied by |scaleFactor|.
   1. Let |height| be the height of |view|'s [=recommended WebGL color texture resolution=] multiplied by |scaleFactor|.
   1. If |textureFormat| is not in the [=list of color formats for projection layers=], throw a {{NotSupportedError}} and abort these steps.
@@ -2287,7 +2287,7 @@ MUST perform the following steps when invoked:
 
   1. If |session|'s {{XRSession/ended}} value is <code>true</code>, throw an {{InvalidStateError}} and abort these steps.
   1. If |session| is not an [=immersive session=], throw an {{InvalidStateError}} and abort these steps.
-  1. Let |binding| be a [=new=] {{XRMediaBinding}}in the [=relevant realm=] of |session|.
+  1. Let |binding| be a [=new=] {{XRMediaBinding}} in the [=relevant realm=] of |session|.
   1. Initialize |binding|'s [=XRMediaBinding/session=] to |session|.
   1. Return |binding|.
 
